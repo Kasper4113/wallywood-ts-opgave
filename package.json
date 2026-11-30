@@ -1,0 +1,29 @@
+{
+  "name": "wallywood-ts-opgave",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/Kasper4113/wallywood-ts-opgave#readme",
+  "bugs": {
+    "url": "https://github.com/Kasper4113/wallywood-ts-opgave/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kasper4113/wallywood-ts-opgave.git"
+  },
+  "license": "ISC",
+  "author": "Kasper Valsted Petersen",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "prisma": "^7.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@prisma/client": "^7.10.1"
+  }
+}
