@@ -11,3 +11,24 @@ generator client {
 datasource db {
   provider = "sqlite"
 }
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id Int @id @default(autoincrement())
+  firstname String
+  lastname String
+  email String @unique
+  password String
+  role Role @default(USER)
+  refreshToken String?
+  zipcode Int
+  birthdate DateTime @default(now())
+  isActive Boolean @default(false)
+  createdAt DateTime @default(now())
+
+  @@map("users")
+}

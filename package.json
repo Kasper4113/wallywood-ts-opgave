@@ -1,5 +1,5 @@
 {
-  "name": "wallywood-ts-opgave",
+  "name": "wallywood",
   "version": "1.0.0",
   "description": "",
   "homepage": "https://github.com/Kasper4113/wallywood-ts-opgave#readme",
@@ -15,15 +15,27 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "tsx watch src/index.ts",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:generate": "prisma generate",
+    "prisma:studio": "npx prisma studio --url \"file://./dev.db\"",
+    "prisma:seed": "npx prisma db seed",
+    "seed": "prisma db seed",
+    "reset": "prisma migrate reset"
   },
   "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^26.6.11",
     "prisma": "^7.10.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "@prisma/client": "^7.10.1"
+    "@prisma/adapter-better-sqlite3": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0"
   }
 }
