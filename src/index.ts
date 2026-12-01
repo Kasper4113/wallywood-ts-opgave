@@ -1,38 +1,28 @@
-
-import { prisma } from "./prisma.js";
-import express, { Request, Response } from "express";
-
-import dotenv from 'dotenv';
-dotenv.config();
+import express from "express";
+import { authRouter } from "./routes/authRouter.js";
+import { cartlinesRouter } from "./routes/cartlinesRouter.js";
+import { genreRouter } from "./routes/genreController.js";
+import { genrePosterRelRouter } from "./routes/genrePosterRelRouter.js";
+import { posterRouter } from "./routes/posterController.js";
+import { userRouter } from "./routes/userRouter.js";
 
 const app = express();
-
-const port = process.env.PORT || '4000';
-
-app.get("/users", async (req: Request, res: Response) => {
-  const users = await prisma.user.findMany();
-
-  res.json(users);
-});
+const port = process.env.PORT || 4000;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.get('/brand/:id', (req: Request, res: Response) => { 
-  console.log(req.params)
-  const {id} = req.params
-  res.send(id)
-})
+app.use("/auth", authRouter);
+app.use("/users", userRouter);
+app.use("/posters", posterRouter);
+app.use("/genres", genreRouter);
+app.use("/genre-poster-relations", genrePosterRelRouter);
+app.use("/cartlines", cartlinesRouter);
 
-app.use ((req: Request, res: Response) => {
-  res.send('404 - site not found');
-})
+app.use((_req, res) => {
+    return res.status(404).json({ message: "Endpoint not found" });
+});
 
 app.listen(port, () => {
     console.log(`Express server is running on http://localhost:${port}`);
 });
-
-
-
-
- 

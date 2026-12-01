@@ -4,23 +4,53 @@ import { readFileSync } from "node:fs";
 const seed = async () => {
 
   // Indlæser JSON-filer
-//   const brands = JSON.parse(
-//     readFileSync("./prisma/data/brands.json", "utf-8")
-//   );
+  const users = JSON.parse(
+    readFileSync("./prisma/data/userRatings.json", "utf-8")
+  );
 
+  const cartlines = JSON.parse(
+    readFileSync("./prisma/data/cartlines.json", "utf-8")
+  );
 
+  const genre = JSON.parse(
+    readFileSync("./prisma/data/genre.json", "utf-8")
+  );
+
+  const poster = JSON.parse(
+    readFileSync("./prisma/data/poster.json", "utf-8")
+  );
+
+  const genrePosterRel = JSON.parse(
+    readFileSync("./prisma/data/genrePosterRel.json", "utf-8")
+  );
 
   // Sletter eksisterende data
-//   await prisma.car.deleteMany();
-  
+  await prisma.genrePosterRel.deleteMany();
+  await prisma.cartline.deleteMany();
+  await prisma.poster.deleteMany();
+  await prisma.genre.deleteMany();
+  await prisma.user.deleteMany();
 
+  // Opretter data
+  await prisma.user.createMany({
+    data: users
+  });
 
-  // Opretter bilmærker
-//   await prisma.brand.createMany({
-//     data: brands
-//   });
+  await prisma.genre.createMany({
+    data: genre
+  });
 
+  await prisma.poster.createMany({
+    data: poster
+  });
 
+  await prisma.genrePosterRel.createMany({
+    data: genrePosterRel
+  });
+
+  await prisma.cartline.createMany({
+    data: cartlines
+  });
 
   console.log("Seeding completed");
 

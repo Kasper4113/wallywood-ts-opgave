@@ -3,10 +3,10 @@ import { userController } from '../controllers/userController.js'
 
 const router = Router()
 
-router.get('/', userController.createRecord)
-router.get('/:id', userController.createRecord)
+router.get('/', userController.getRecords)
+router.get('/:id', userController.getRecord)
 router.post('/', userController.createRecord)
-router.put('/:id', userController.createRecord)
-router.delete('/:id', userController.createRecord)
+router.put('/:id', userController.updateRecord)
+router.delete('/:id', userController.deleteRecord)
 
 export const userRouter = router

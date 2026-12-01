@@ -25,10 +25,62 @@ model User {
   password String
   role Role @default(USER)
   refreshToken String?
-  zipcode Int
+  zipcode Int @default(8000)
   birthdate DateTime @default(now())
   isActive Boolean @default(false)
   createdAt DateTime @default(now())
+  cartlines Cartline[]
 
   @@map("users")
+}
+
+model Genre {
+  id Int @id @default(autoincrement())
+  title String
+  slug String @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  genrePosterRels GenrePosterRel[]
+
+  @@map("genres")
+}
+
+model Poster {
+  id Int @id @default(autoincrement())
+  name String
+  slug String @unique
+  description String
+  image String
+  width Int
+  height Int
+  price Int
+  stock Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  genrePosterRels GenrePosterRel[]
+  cartlines Cartline[]
+
+  @@map("posters")
+}
+
+model GenrePosterRel {
+  genreId Int
+  posterId Int
+  genre Genre @relation(fields: [genreId], references: [id], onDelete: Cascade)
+  poster Poster @relation(fields: [posterId], references: [id], onDelete: Cascade)
+
+  @@id([genreId, posterId])
+  @@map("genre_poster_relations")
+}
+
+model Cartline {
+  id Int @id @default(autoincrement())
+  userId Int
+  posterId Int
+  quantity Int
+  postedAt Int
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  poster Poster @relation(fields: [posterId], references: [id], onDelete: Cascade)
+
+  @@map("cartlines")
 }

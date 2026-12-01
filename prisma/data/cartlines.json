@@ -1,0 +1,16 @@
+[
+    {
+        "id": 1,
+        "userId": 1,
+        "posterId": 1452,
+        "quantity": 2,
+        "postedAt": 4000
+    },
+    {
+        "id": 2,
+        "userId": 2,
+        "posterId": 1453,
+        "quantity": 3,
+        "postedAt": 4000
+    }
+]
