@@ -1,20 +1,72 @@
 [
     {
         "id": 1,
-        "firstname": "Admin",
-        "lastname": "Admin",
-        "email": "info@webudvikler.dk",
-        "password": "password",
-        "role": "ADMIN",
-        "isActive": true
+        "userId": 2,
+        "itemId": 5,
+        "rating": 4,
+        "createdAt": "2026-12-02T10:30:00"
     },
     {
         "id": 2,
-        "firstname": "Testbruger",
-        "lastname": "",
-        "email": "alm@webudvikler.dk",
-        "password": "password",
-        "role": "USER",
-        "isActive": true
+        "userId": 1,
+        "itemId": 5,
+        "rating": 5,
+        "createdAt": "2026-12-02T11:15:00"
+    },
+    {
+        "id": 3,
+        "userId": 3,
+        "itemId": 5,
+        "rating": 4,
+        "createdAt": "2026-12-02T11:30:00"
+    },
+    {
+        "id": 4,
+        "userId": 4,
+        "itemId": 5,
+        "rating": 5,
+        "createdAt": "2026-12-02T11:45:00"
+    },
+    {
+        "id": 5,
+        "userId": 5,
+        "itemId": 5,
+        "rating": 3,
+        "createdAt": "2026-12-02T12:00:00"
+    },
+    {
+        "id": 6,
+        "userId": 6,
+        "itemId": 5,
+        "rating": 4,
+        "createdAt": "2026-12-02T12:15:00"
+    },
+    {
+        "id": 7,
+        "userId": 7,
+        "itemId": 5,
+        "rating": 5,
+        "createdAt": "2026-12-02T12:30:00"
+    },
+    {
+        "id": 8,
+        "userId": 8,
+        "itemId": 5,
+        "rating": 4,
+        "createdAt": "2026-12-02T12:45:00"
+    },
+    {
+        "id": 9,
+        "userId": 9,
+        "itemId": 5,
+        "rating": 3,
+        "createdAt": "2026-12-02T13:00:00"
+    },
+    {
+        "id": 10,
+        "userId": 10,
+        "itemId": 5,
+        "rating": 5,
+        "createdAt": "2026-12-02T13:15:00"
     }
 ]

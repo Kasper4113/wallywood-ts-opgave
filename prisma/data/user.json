@@ -1,0 +1,92 @@
+[
+    {
+        "id": 1,
+        "firstname": "Admin",
+        "lastname": "Admin",
+        "email": "info@webudvikler.dk",
+        "password": "password",
+        "role": "ADMIN",
+        "isActive": true
+    },
+    {
+        "id": 2,
+        "firstname": "Testbruger",
+        "lastname": "",
+        "email": "alm@webudvikler.dk",
+        "password": "password",
+        "role": "USER",
+        "isActive": true
+    },
+    {
+        "id": 3,
+        "firstname": "Maja",
+        "lastname": "Nielsen",
+        "email": "maja.nielsen@example.test",
+        "password": "password",
+        "role": "USER",
+        "isActive": true
+    },
+    {
+        "id": 4,
+        "firstname": "Oliver",
+        "lastname": "Jensen",
+        "email": "oliver.jensen@example.test",
+        "password": "password",
+        "role": "USER",
+        "isActive": true
+    },
+    {
+        "id": 5,
+        "firstname": "Freja",
+        "lastname": "Hansen",
+        "email": "freja.hansen@example.test",
+        "password": "password",
+        "role": "USER",
+        "isActive": true
+    },
+    {
+        "id": 6,
+        "firstname": "William",
+        "lastname": "Pedersen",
+        "email": "william.pedersen@example.test",
+        "password": "password",
+        "role": "USER",
+        "isActive": true
+    },
+    {
+        "id": 7,
+        "firstname": "Alma",
+        "lastname": "Andersen",
+        "email": "alma.andersen@example.test",
+        "password": "password",
+        "role": "USER",
+        "isActive": true
+    },
+    {
+        "id": 8,
+        "firstname": "Noah",
+        "lastname": "Christensen",
+        "email": "noah.christensen@example.test",
+        "password": "password",
+        "role": "USER",
+        "isActive": true
+    },
+    {
+        "id": 9,
+        "firstname": "Ella",
+        "lastname": "Larsen",
+        "email": "ella.larsen@example.test",
+        "password": "password",
+        "role": "USER",
+        "isActive": true
+    },
+    {
+        "id": 10,
+        "firstname": "Oscar",
+        "lastname": "Madsen",
+        "email": "oscar.madsen@example.test",
+        "password": "password",
+        "role": "USER",
+        "isActive": true
+    }
+]

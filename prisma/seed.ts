@@ -1,11 +1,12 @@
 import { prisma } from "../src/prisma.js"
 import { readFileSync } from "node:fs";
+import bcrypt from "bcrypt";
 
 const seed = async () => {
 
   // Indlæser JSON-filer
   const users = JSON.parse(
-    readFileSync("./prisma/data/userRatings.json", "utf-8")
+    readFileSync("./prisma/data/user.json", "utf-8")
   );
 
   const cartlines = JSON.parse(
@@ -33,7 +34,10 @@ const seed = async () => {
 
   // Opretter data
   await prisma.user.createMany({
-    data: users
+    data: await Promise.all(users.map(async (user: { password: string }) => ({
+      ...user,
+      password: await bcrypt.hash(user.password, 10)
+    })))
   });
 
   await prisma.genre.createMany({
